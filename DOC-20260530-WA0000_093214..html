@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HomeHarbor — We Buy Houses Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --warm-white: #FDF9F3;
+    --brown-dark: #2C1A0E;
+    --brown-mid: #5C3D1E;
+    --brown-light: #A0724A;
+    --terracotta: #C4622D;
+    --terracotta-light: #E8845A;
+    --sage: #7A9E7E;
+    --sage-light: #B5CEAF;
+    --gold: #D4A843;
+    --text-body: #3D2B1F;
+    --text-muted: #7A6355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,246,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(160,114,74,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--brown-dark);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta); color: white !important;
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-weight: 500 !important; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--brown-mid) !important; color: white !important; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 2.5rem 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-left { animation: fadeUp 0.9s ease both; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(196,98,45,0.1); color: var(--terracotta);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--terracotta); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { color: var(--terracotta); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-muted);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--terracotta); color: white;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500;
+    font-size: 1rem;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 8px 30px rgba(196,98,45,0.35);
+  }
+  .btn-primary:hover { background: var(--brown-mid); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--brown-dark);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 1rem;
+    border: 1.5px solid rgba(44,26,14,0.2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid rgba(160,114,74,0.2);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--brown-dark);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  /* Hero right — house illustration card */
+  .hero-right {
+    position: relative;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(44,26,14,0.15);
+  }
+  .hero-card-img {
+    width: 100%; height: 280px;
+    background: linear-gradient(135deg, #C4622D 0%, #A0724A 40%, #7A9E7E 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .house-svg { width: 160px; opacity: 0.9; }
+  .hero-card-body { padding: 1.8rem; }
+  .offer-tag {
+    background: rgba(122,158,126,0.15); color: var(--sage);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+    display: inline-block; margin-bottom: 0.8rem;
+  }
+  .hero-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--brown-dark); margin-bottom: 0.4rem;
+  }
+  .hero-card-body p { font-size: 0.85rem; color: var(--text-muted); }
+  .offer-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--terracotta); font-weight: 700;
+    margin-top: 1rem;
+  }
+  .offer-price span { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+
+  .floating-badge {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--gold); color: white;
+    width: 90px; height: 90px; border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.75rem; text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 8px 25px rgba(212,168,67,0.4);
+    animation: spin-slow 10s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .badge-inner { animation: spin-slow 10s linear infinite reverse; }
+
+  /* ---- HOW IT WORKS ---- */
+  .section { padding: 100px 2.5rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--brown-dark); line-height: 1.15;
+    max-width: 520px; margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--text-muted); font-size: 1rem;
+    line-height: 1.7; max-width: 500px; margin-bottom: 3.5rem;
+  }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  .step-card {
+    background: white; border-radius: 20px;
+    padding: 2.2rem; position: relative;
+    border: 1px solid rgba(160,114,74,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .step-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44,26,14,0.1); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: rgba(196,98,45,0.12); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(196,98,45,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--brown-dark); margin-bottom: 0.6rem;
+  }
+  .step-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ---- SELLER / BUYER SPLIT ---- */
+  .split-section {
+    background: var(--brown-dark);
+    padding: 100px 2.5rem;
+  }
+  .split-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  }
+  .split-card { padding: 2.5rem; border-radius: 24px; }
+  .split-sellers { background: rgba(196,98,45,0.15); border: 1px solid rgba(196,98,45,0.25); }
+  .split-buyers { background: rgba(122,158,126,0.15); border: 1px solid rgba(122,158,126,0.25); }
+  .split-card .section-label { color: var(--terracotta-light); }
+  .split-buyers .section-label { color: var(--sage-light); }
+  .split-card .section-title { color: white; max-width: 100%; margin-bottom: 1rem; }
+  .split-card .section-sub { color: rgba(255,255,255,0.6); max-width: 100%; margin-bottom: 2rem; }
+  .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
+  .benefit-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5;
+  }
+  .benefit-list li::before {
+    content: '✓'; min-width: 22px; height: 22px;
+    background: rgba(196,98,45,0.3); color: var(--terracotta-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; margin-top: 1px;
+  }
+  .split-buyers .benefit-list li::before {
+    background: rgba(122,158,126,0.3); color: var(--sage-light);
+  }
+  .btn-outline-light {
+    border: 1.5px solid rgba(255,255,255,0.3); color: white;
+    padding: 0.8rem 1.8rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    display: inline-block; transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials-bg {
+    background: white; padding: 100px 2.5rem;
+  }
+  .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .tcard {
+    background: var(--cream); border-radius: 20px;
+    padding: 2rem; border: 1px solid rgba(160,114,74,0.12);
+    transition: transform 0.3s;
+  }
+  .tcard:hover { transform: translateY(-4px); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .tcard blockquote {
+    font-size: 0.92rem; color: var(--text-body);
+    line-height: 1.7; font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .tcard-author { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: white;
+  }
+  .av1 { background: linear-gradient(135deg, #C4622D, #A0724A); }
+  .av2 { background: linear-gradient(135deg, #7A9E7E, #5C7A60); }
+  .av3 { background: linear-gradient(135deg, #D4A843, #B8862E); }
+  .author-name { font-weight: 600; font-size: 0.88rem; color: var(--brown-dark); }
+  .author-loc { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ---- ABOUT ---- */
+  .about-section { padding: 100px 2.5rem; max-width: 1200px; margin: 0 auto; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img {
+    background: linear-gradient(135deg, #C4622D 0%, #A0724A 60%, #7A9E7E 100%);
+    border-radius: 24px; height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .about-avatar-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: rgba(255,255,255,0.25); font-weight: 700;
+    position: relative; z-index: 1;
+  }
+  .about-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: white; border-radius: 14px;
+    padding: 1rem 1.4rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .about-badge strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--terracotta); display: block;
+  }
+  .about-badge span { font-size: 0.78rem; color: var(--text-muted); }
+
+  .about-text .section-title { max-width: 100%; }
+  .about-text .section-sub { max-width: 100%; }
+  .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .value-row { display: flex; gap: 1rem; align-items: flex-start; }
+  .value-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(196,98,45,0.1); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .value-row h4 { font-size: 0.95rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 0.2rem; }
+  .value-row p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ---- CONTACT ---- */
+  .contact-section {
+    background: linear-gradient(135deg, #2C1A0E 0%, #5C3D1E 100%);
+    padding: 100px 2.5rem;
+  }
+  .contact-inner {
+    max-width: 900px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner .section-label { color: var(--terracotta-light); }
+  .contact-inner .section-title { color: white; max-width: 100%; margin: 0 auto 1rem; }
+  .contact-inner .section-sub { color: rgba(255,255,255,0.55); max-width: 540px; margin: 0 auto 3rem; }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    text-align: left;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 0.8rem 1rem;
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--terracotta-light); }
+  .form-group select option { background: #2C1A0E; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    grid-column: 1 / -1;
+    background: var(--terracotta); color: white;
+    border: none; padding: 1rem 2rem; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 8px 25px rgba(196,98,45,0.4);
+  }
+  .form-submit:hover { background: #A04E20; transform: translateY(-2px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--brown-dark); padding: 3rem 2.5rem;
+    text-align: center; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: white; margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--terracotta); }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; gap: 2.5rem; }
+    .hero-right { display: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .split-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; }
+    .contact-form { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Home<span>Harbor</span></div>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#sellers">Sellers</a></li>
+    <li><a href="#buyers">Buyers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get My Offer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--warm-white);">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Trusted House Buyers Since 2018</div>
+      <h1>We Buy Houses<br><em>Fast, Fair &</em><br>Hassle-Free</h1>
+      <p class="hero-sub">Whether you're facing foreclosure, going through a life change, or just ready to move on — we make selling your home simple, respectful, and on your timeline.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get a Cash Offer →</a>
+        <a href="#how" class="btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Homes Purchased</div>
+        </div>
+        <div>
+          <div class="stat-num">14 Days</div>
+          <div class="stat-label">Avg. Close Time</div>
+        </div>
+        <div>
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Fees or Commissions</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="floating-badge">
+        <div class="badge-inner">CASH<br>OFFER<br>TODAY</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img">
+          <svg class="house-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 20L170 80V160H130V115H70V160H30V80L100 20Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+            <rect x="85" y="115" width="30" height="45" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            <rect x="45" y="90" width="25" height="25" rx="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            <rect x="130" y="90" width="25" height="25" rx="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="hero-card-body">
+          <span class="offer-tag">✓ Offer Received</span>
+          <h3>3BR Home — Atlanta, GA</h3>
+          <p>Closed in 11 days · No repairs needed · No agent fees</p>
+          <div class="offer-price">$247,000 <span>Cash offer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">Three Steps to a Stress-Free Sale</h2>
+    <p class="section-sub">No listings. No showings. No waiting. Just a straightforward path from your first call to cash in hand.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📞</div>
+        <h3>Tell Us About Your Home</h3>
+        <p>Fill out our quick form or give us a call. We'll ask a few simple questions about your property and your situation — no judgment, no pressure.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🏠</div>
+        <h3>Receive a Fair Cash Offer</h3>
+        <p>Within 24 hours, we'll present you with a no-obligation cash offer based on the current market. We'll walk you through every number transparently.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎉</div>
+        <h3>Pick Your Closing Date</h3>
+        <p>Accept the offer and choose a closing date that works for you — as fast as 7 days or whenever you're ready. We handle everything from there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLER / BUYER SPLIT -->
+<div class="split-section" id="sellers">
+  <div class="split-inner">
+    <div class="split-card split-sellers">
+      <div class="section-label">For Homeowners</div>
+      <h2 class="section-title">Need to Sell Your Home?</h2>
+      <p class="section-sub">We buy homes in any condition, any situation. Here's what you get when you work with us.</p>
+      <ul class="benefit-list">
+        <li>Cash offer within 24 hours</li>
+        <li>Close in as little as 7 days</li>
+        <li>Sell as-is — no repairs or cleaning needed</li>
+        <li>Zero agent commissions or hidden fees</li>
+        <li>We handle all paperwork and closing costs</li>
+        <li>No open houses or strangers walking through</li>
+      </ul>
+      <a href="#contact" class="btn-outline-light">Request My Cash Offer</a>
+    </div>
+    <div class="split-card split-buyers" id="buyers">
+      <div class="section-label">For Investors</div>
+      <h2 class="section-title">Looking for Your Next Deal?</h2>
+      <p class="section-sub">Join our private buyer's list and get first access to off-market properties at wholesale prices.</p>
+      <ul class="benefit-list">
+        <li>Off-market deals before they're listed</li>
+        <li>Properties at 60–75% of ARV</li>
+        <li>Full inspection reports provided upfront</li>
+        <li>Clear title, no surprises at closing</li>
+        <li>Ongoing deal flow — not just one-time transactions</li>
+        <li>Direct access to our team for quick decisions</li>
+      </ul>
+      <a href="#contact" class="btn-outline-light">Join the Buyer's List</a>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="testimonials-inner">
+    <div class="section-label">Real Stories</div>
+    <h2 class="section-title">Homeowners Who've Been Right Where You Are</h2>
+    <div class="testimonials-grid">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I inherited a property I couldn't afford to maintain. HomeHarbor made a fair offer within a day and we closed in under two weeks. I didn't have to lift a finger — they handled everything."</blockquote>
+        <div class="tcard-author">
+          <div class="avatar av1">MR</div>
+          <div>
+            <div class="author-name">Marcus R.</div>
+            <div class="author-loc">Atlanta, GA</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We were behind on payments and scared about what might happen. These guys were compassionate, honest about what they could offer, and moved fast. It felt like working with real people, not a corporation."</blockquote>
+        <div class="tcard-author">
+          <div class="avatar av2">TC</div>
+          <div>
+            <div class="author-name">Tanya & Carlos S.</div>
+            <div class="author-loc">Dallas, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I got three offers from different companies. HomeHarbor wasn't just the best price — they were the most transparent about how they got to the number. That trust made all the difference."</blockquote>
+        <div class="tcard-author">
+          <div class="avatar av3">DL</div>
+          <div>
+            <div class="author-name">Diane L.</div>
+            <div class="author-loc">Phoenix, AZ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <div class="about-avatar-text">HH</div>
+      <div class="about-badge">
+        <strong>6+ Years</strong>
+        <span>in real estate investing</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Built on Honesty, Not Just Deals</h2>
+      <p class="section-sub">We started HomeHarbor because we saw too many homeowners get lowballed or misled by investors who only cared about the bottom line. We do things differently.</p>
+      <div class="about-values">
+        <div class="value-row">
+          <div class="value-icon">🤝</div>
+          <div>
+            <h4>Transparent Pricing</h4>
+            <p>We show our math. You'll always know how we arrived at your offer and why.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-icon">⏱️</div>
+          <div>
+            <h4>We Move at Your Pace</h4>
+            <p>Need to close fast? Done. Need a few months? No problem. Your timeline is our timeline.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-icon">🏘️</div>
+          <div>
+            <h4>Community Rooted</h4>
+            <p>We invest in neighborhoods we believe in and treat every homeowner like a neighbor — because they are.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Get Your Free Cash Offer Today</h2>
+    <p class="section-sub">No obligation, no pressure. Just an honest offer from real people who care about your outcome.</p>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(555) 000-0000" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@email.com" />
+      </div>
+      <div class="form-group full">
+        <label>Property Address</label>
+        <input type="text" placeholder="123 Main Street, City, State, ZIP" />
+      </div>
+      <div class="form-group">
+        <label>Property Condition</label>
+        <select>
+          <option value="">Select condition...</option>
+          <option>Move-in Ready</option>
+          <option>Needs Minor Repairs</option>
+          <option>Needs Major Repairs</option>
+          <option>Vacant / Abandoned</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>I am a...</label>
+        <select>
+          <option value="">Select...</option>
+          <option>Homeowner looking to sell</option>
+          <option>Investor looking to buy</option>
+          <option>Agent with a referral</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Tell Us Your Situation (optional)</label>
+        <textarea placeholder="Share anything that would help us understand your needs..."></textarea>
+      </div>
+      <button class="form-submit">Submit — Get My Free Cash Offer →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Home<span>Harbor</span></div>
+  <p style="margin-top: 0.5rem;">We buy houses in any condition, any situation.</p>
+  <p style="margin-top: 1.5rem;">© 2026 HomeHarbor. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
